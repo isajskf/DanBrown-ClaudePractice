@@ -1,0 +1,753 @@
+/*
+================================================================================
+  ESTILOS GLOBALES - Dan Brown Information Portal
+  Colores inspirados en la portada de "El Secreto" de Rhonda Byrne
+  Oro, Negro y Rojo profundo
+  Font: Afacad (compatible con navegadores desde 2018)
+================================================================================
+*/
+
+/* Variables de color para fácil mantenimiento y cambios globales */
+:root {
+    /* Colores principales inspirados en "El Secreto" */
+    --color-primary-gold: #D4AF37;      /* Oro primario */
+    --color-secondary-gold: #DAA520;    /* Oro secundario */
+    --color-dark-bg: #1a1a1a;           /* Fondo muy oscuro/negro */
+    --color-accent-red: #8B3A3A;        /* Rojo profundo */
+    --color-text-light: #F5F5F5;        /* Texto claro */
+    --color-text-dark: #333333;         /* Texto oscuro */
+    --color-border: #2a2a2a;            /* Bordes oscuros */
+
+    /* Tipografía */
+    --font-primary: 'Afacad', sans-serif;
+    --font-size-base: 16px;
+    --font-weight-normal: 400;
+    --font-weight-semi-bold: 600;
+    --font-weight-bold: 700;
+
+    /* Espaciado */
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /* Transiciones suaves */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Reseteo de estilos por defecto del navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos generales del body */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary), sans-serif;
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    font-size: var(--font-size-base);
+    overflow-x: hidden;
+}
+
+/* Links sin estilos por defecto */
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+/* Títulos con jerarquía visual */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-gold);
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-large);
+}
+
+h3 {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-medium);
+}
+
+p {
+    margin-bottom: var(--spacing-medium);
+    line-height: 1.8;
+}
+
+/* Listas sin estilos por defecto */
+ul, li {
+    list-style: none;
+}
+
+/*
+================================================================================
+  BARRA DE NAVEGACIÓN
+================================================================================
+*/
+
+/* Contenedor principal de la navegación */
+.navbar {
+    background-color: var(--color-dark-bg);
+    border-bottom: 2px solid var(--color-primary-gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(212, 175, 55, 0.1);
+}
+
+/* Contenedor interno de navegación */
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-large);
+}
+
+/* Logo/Marca de la navegación */
+.navbar-logo {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary-gold);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-small);
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+/* Menú de navegación */
+.nav-menu {
+    display: flex;
+    gap: var(--spacing-large);
+    align-items: center;
+}
+
+/* Elementos del menú */
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: var(--color-text-light);
+    font-weight: var(--font-weight-semi-bold);
+    padding: var(--spacing-small) 0;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* Estado hover en links de navegación */
+.nav-link:hover {
+    color: var(--color-primary-gold);
+    border-bottom-color: var(--color-primary-gold);
+}
+
+/* Link activo en navegación */
+.nav-link.active {
+    color: var(--color-primary-gold);
+    border-bottom-color: var(--color-primary-gold);
+}
+
+/* Botón hamburguesa (oculto por defecto) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-primary-gold);
+    margin: 5px 0;
+    border-radius: 3px;
+    transition: var(--transition-smooth);
+}
+
+/* Responsivo: Menú hamburguesa en pantallas pequeñas */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        left: 0;
+        top: 100%;
+        flex-direction: column;
+        background-color: var(--color-dark-bg);
+        width: 100%;
+        text-align: center;
+        display: none;
+        gap: 0;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-item {
+        width: 100%;
+        padding: var(--spacing-medium) 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+}
+
+/*
+================================================================================
+  CONTENIDO PRINCIPAL
+================================================================================
+*/
+
+/* Contenedor de contenido principal */
+.main-content {
+    min-height: calc(100vh - 80px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-large);
+}
+
+/* Secciones individuales */
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Animación de entrada suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*
+================================================================================
+  SECCIÓN HERO (INICIO)
+================================================================================
+*/
+
+/* Sección hero principal */
+.hero-section {
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-large);
+    background: linear-gradient(135deg, var(--color-dark-bg) 0%, #2a2a2a 100%);
+    border-radius: 10px;
+    margin-bottom: var(--spacing-2xl);
+    border-left: 5px solid var(--color-primary-gold);
+    border-right: 5px solid var(--color-accent-red);
+}
+
+/* Contenido del hero */
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-medium);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    color: var(--color-secondary-gold);
+    margin-bottom: var(--spacing-large);
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--color-text-light);
+    line-height: 1.9;
+}
+
+/*
+================================================================================
+  SECCIÓN DE RESUMEN DE OBRAS
+================================================================================
+*/
+
+/* Contenedor de sección de resumen */
+.overview-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.overview-section h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-large);
+}
+
+/* Descripción de sección */
+.section-description {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-xl);
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+}
+
+/* Grid de libros en resumen */
+.books-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-large);
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* Tarjetas de libros en resumen */
+.book-card-overview {
+    background-color: #2a2a2a;
+    padding: var(--spacing-xl);
+    border-radius: 10px;
+    border-left: 5px solid var(--color-primary-gold);
+    transition: var(--transition-smooth);
+    text-align: center;
+    cursor: pointer;
+}
+
+.book-card-overview:hover {
+    background-color: #3a3a3a;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(212, 175, 55, 0.2);
+}
+
+/* Icono de libro */
+.book-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-medium);
+    display: block;
+}
+
+.book-card-overview h3 {
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-medium);
+}
+
+.book-card-overview p {
+    color: var(--color-text-light);
+    font-size: 1rem;
+}
+
+/*
+================================================================================
+  SECCIÓN DE PELÍCULAS
+================================================================================
+*/
+
+/* Contenedor de películas hero */
+.movies-hero-section {
+    background: linear-gradient(135deg, #2a2a2a 0%, var(--color-dark-bg) 100%);
+    padding: var(--spacing-2xl) var(--spacing-large);
+    border-radius: 10px;
+    border-right: 5px solid var(--color-accent-red);
+}
+
+.movies-hero-section h2 {
+    text-align: center;
+}
+
+/* Grid de películas */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-large);
+    margin-top: var(--spacing-xl);
+}
+
+/* Tarjetas de películas */
+.movie-card {
+    background-color: #1a1a1a;
+    padding: var(--spacing-xl);
+    border-radius: 10px;
+    border-bottom: 3px solid var(--color-secondary-gold);
+    text-align: center;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.movie-card:hover {
+    background-color: #2a2a2a;
+    transform: translateY(-5px);
+}
+
+/* Número de película */
+.movie-number {
+    font-size: 3rem;
+    color: var(--color-primary-gold);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-medium);
+}
+
+.movie-card h3 {
+    color: var(--color-primary-gold);
+    margin-bottom: var(--spacing-small);
+}
+
+.movie-year {
+    color: var(--color-secondary-gold);
+    font-weight: var(--font-weight-semi-bold);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-small);
+}
+
+.movie-card p {
+    color: var(--color-text-light);
+}
+
+/*
+================================================================================
+  DETALLE DE LIBROS
+================================================================================
+*/
+
+/* Encabezado de detalle de libro */
+.book-detail-header {
+    text-align: center;
+    padding: var(--spacing-xl);
+    border-bottom: 3px solid var(--color-primary-gold);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.book-detail-header h2 {
+    margin-bottom: var(--spacing-medium);
+}
+
+.book-year {
+    color: var(--color-secondary-gold);
+    font-size: 1.3rem;
+    font-weight: var(--font-weight-semi-bold);
+}
+
+/* Contenedor de detalle de libro */
+.book-detail-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* Texto de detalle */
+.book-detail-text h3 {
+    color: var(--color-primary-gold);
+    font-size: 1.5rem;
+    margin-top: var(--spacing-large);
+    margin-bottom: var(--spacing-medium);
+}
+
+.book-detail-text ul {
+    margin-left: var(--spacing-large);
+    margin-bottom: var(--spacing-large);
+}
+
+.book-detail-text li {
+    list-style: disc;
+    margin-bottom: var(--spacing-small);
+    color: var(--color-text-light);
+}
+
+/* Sidebar de estadísticas */
+.book-detail-sidebar {
+    background-color: #2a2a2a;
+    padding: var(--spacing-xl);
+    border-radius: 10px;
+    border-left: 5px solid var(--color-accent-red);
+    height: fit-content;
+}
+
+/* Grid de estadísticas */
+.book-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-medium);
+}
+
+/* Elementos individuales de estadísticas */
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing-medium);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.stat:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.stat-label {
+    color: var(--color-secondary-gold);
+    font-weight: var(--font-weight-semi-bold);
+}
+
+.stat-value {
+    color: var(--color-primary-gold);
+    font-weight: var(--font-weight-bold);
+    font-size: 1.1rem;
+}
+
+/*
+================================================================================
+  GRID DE OTROS LIBROS Y PELÍCULAS
+================================================================================
+*/
+
+/* Grid dinámico para otros libros */
+.other-books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-large);
+    margin-top: var(--spacing-xl);
+}
+
+/* Grid dinámico para películas con detalles */
+.movies-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-large);
+    margin-top: var(--spacing-xl);
+}
+
+/*
+================================================================================
+  FOOTER
+================================================================================
+*/
+
+/* Pie de página */
+.footer {
+    background-color: #0a0a0a;
+    border-top: 2px solid var(--color-primary-gold);
+    padding: var(--spacing-xl) var(--spacing-large);
+    text-align: center;
+    margin-top: var(--spacing-2xl);
+}
+
+.footer-content p {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-small);
+}
+
+.footer-content p:last-child {
+    margin-bottom: 0;
+    color: var(--color-secondary-gold);
+}
+
+/*
+================================================================================
+  RESPONSIVO - COMPATIBILIDAD CON NAVEGADORES ANTIGUOS
+================================================================================
+*/
+
+/* Fallback para navegadores sin CSS Grid */
+@supports not (display: grid) {
+    .books-overview-grid,
+    .movies-grid,
+    .other-books-grid,
+    .movies-detail-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .book-card-overview,
+    .movie-card,
+    .book-detail-content {
+        flex: 1 1 calc(33.333% - 20px);
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+/* Tablet responsivo */
+@media (max-width: 1024px) {
+    .book-detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Mobile responsivo */
+@media (max-width: 768px) {
+    :root {
+        --font-size-base: 14px;
+        --spacing-large: 16px;
+        --spacing-xl: 24px;
+    }
+
+    .main-content {
+        padding: var(--spacing-medium);
+    }
+
+    .hero-section {
+        padding: var(--spacing-large);
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+    }
+
+    .books-overview-grid,
+    .movies-grid,
+    .other-books-grid,
+    .movies-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-detail-sidebar {
+        margin-top: var(--spacing-large);
+    }
+
+    .book-detail-text ul {
+        margin-left: var(--spacing-medium);
+    }
+
+    .book-detail-text li {
+        font-size: 0.95rem;
+    }
+}
+
+/* Mobile muy pequeño */
+@media (max-width: 480px) {
+    :root {
+        --font-size-base: 13px;
+        --spacing-large: 12px;
+        --spacing-xl: 16px;
+    }
+
+    .navbar-container {
+        padding: var(--spacing-medium);
+    }
+
+    .navbar-logo {
+        font-size: 1.2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .book-card-overview,
+    .movie-card {
+        padding: var(--spacing-medium);
+    }
+
+    .book-icon {
+        font-size: 2.5rem;
+    }
+
+    .movie-number {
+        font-size: 2.5rem;
+    }
+
+    .section-description {
+        font-size: 1rem;
+    }
+}
+
+/*
+================================================================================
+  TRANSICIONES Y ANIMACIONES
+================================================================================
+*/
+
+/* Transición suave para cambios de página */
+.section {
+    transition: opacity 0.3s ease-in;
+}
+
+/* Animación de carga */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.book-card-overview,
+.movie-card {
+    animation: slideInLeft 0.5s ease-in-out;
+}
+
+/* Efecto de brillo en hover */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.nav-link:hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 2s infinite;
+}
