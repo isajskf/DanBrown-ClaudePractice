@@ -1,0 +1,32 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "jq -r '\"[PRE-GIT] \" + .tool_input.command' >> ~/.claude/git-hooks.log",
+            "shell": "bash",
+            "statusMessage": "Registrando comando git..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "jq -r '\"[POST-GIT] cmd=\" + .tool_input.command + \" | exit=\" + (.tool_response.exit_code // 0 | tostring)' >> ~/.claude/git-hooks.log",
+            "shell": "bash",
+            "statusMessage": "Registrando resultado git..."
+          }
+        ]
+      }
+    ]
+  }
+}
